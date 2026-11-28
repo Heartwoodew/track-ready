@@ -28,13 +28,46 @@ html, body, #root { height: 100%; height: 100dvh; max-height: 100dvh; }
 html, body { overflow: hidden; overscroll-behavior: none; }
 body { background-color: #101210; touch-action: pan-y; -webkit-text-size-adjust: 100%; }
 #root { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
-</style><meta name="theme-color" content="#101210" /></head>
+</style><meta name="theme-color" content="#101210" /><script id="track-ready-build">
+(function () {
+  var CURRENT = "20261129082056-bd827ed8";
+  var FLAG = "track-ready-build-reload";
+  function rootUrl() {
+    var base = document.querySelector("base");
+    if (base && base.href) {
+      var href = base.href;
+      return href.charAt(href.length - 1) === "/" ? href : href + "/";
+    }
+    var path = location.pathname || "/";
+    var cut = path.indexOf("/track-ready");
+    if (cut === 0) return "/track-ready/";
+    return "/";
+  }
+  fetch(rootUrl() + "build.json?_=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !data.id || data.id === CURRENT) {
+        try { sessionStorage.removeItem(FLAG); } catch (e) {}
+        return;
+      }
+      try {
+        if (sessionStorage.getItem(FLAG) === data.id) return;
+        sessionStorage.setItem(FLAG, data.id);
+      } catch (e) {}
+      var url = new URL(location.href);
+      url.searchParams.set("trb", data.id);
+      location.replace(url.toString());
+    })
+    .catch(function () {});
+})();
+</script>
+</head>
 
   <body>
     <!-- Use static rendering with Expo Router to support running without JavaScript. -->
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/track-ready/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/track-ready/_expo/static/js/web/__common-b72448404c47fccf15fc5e64136b05fe.js" defer></script><script src="/track-ready/_expo/static/js/web/entry-2705731c1ec93250a8ad621bd4530f6c.js" defer></script>
+  <script src="/track-ready/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/track-ready/_expo/static/js/web/__common-cdf6e995300ee4674ca4e6da31e8926f.js" defer></script><script src="/track-ready/_expo/static/js/web/entry-95ee8317a1d248e55fd6b927e39d87ce.js" defer></script>
 </body>
 </html>
