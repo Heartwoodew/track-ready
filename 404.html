@@ -30,7 +30,7 @@ body { background-color: #101210; touch-action: pan-y; -webkit-text-size-adjust:
 #root { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
 </style><meta name="theme-color" content="#101210" /><script id="track-ready-build">
 (function () {
-  var CURRENT = "20261130115228-0314c9eb";
+  var CURRENT = "20261130190032-f3854327";
   var FLAG = "track-ready-build-reload";
   function rootUrl() {
     var base = document.querySelector("base");
@@ -61,6 +61,13 @@ body { background-color: #101210; touch-action: pan-y; -webkit-text-size-adjust:
     .catch(function () {});
 })();
 </script>
+
+<link rel="manifest" href="/track-ready/manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Track Ready" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="apple-touch-icon" href="/track-ready/apple-touch-icon.png" />
 </head>
 
   <body>
@@ -68,6 +75,14 @@ body { background-color: #101210; touch-action: pan-y; -webkit-text-size-adjust:
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/track-ready/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/track-ready/_expo/static/js/web/__common-f1094024cbd0726e7c210a283999d02b.js" defer></script><script src="/track-ready/_expo/static/js/web/entry-e925096416763329a6d5e53d12826a2b.js" defer></script>
+  <script src="/track-ready/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/track-ready/_expo/static/js/web/__common-96a3ccd2d07760e911a1d133a31b98f3.js" defer></script><script src="/track-ready/_expo/static/js/web/entry-9d9ed3813135497a41c620c21c960199.js" defer></script>
+
+<script id="track-ready-pwa">
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/track-ready/sw.js', { scope: '/track-ready/' }).catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
