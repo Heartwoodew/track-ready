@@ -1,12 +1,13 @@
 {
+  "id": "/track-ready/",
   "name": "Track Ready",
   "short_name": "Track Ready",
   "description": "Suspension setup, build templates, and phone Ride Test.",
   "start_url": "/track-ready/",
   "scope": "/track-ready/",
   "display": "standalone",
-  "background_color": "#101210",
-  "theme_color": "#101210",
+  "background_color": "#0F1215",
+  "theme_color": "#0F1215",
   "icons": [
     {
       "src": "/track-ready/favicon-192.png",
@@ -18,7 +19,13 @@
       "src": "/track-ready/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/track-ready/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
