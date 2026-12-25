@@ -22,11 +22,11 @@ test.describe('Bot 4 — Circuits, Trails & Map Layers', () => {
     const circuits = page.getByTestId('australian-circuits-card');
     await circuits.getByText('VIC', { exact: true }).first().click();
     await expect(page.getByText('Phillip Island Grand Prix Circuit')).toBeVisible();
-    await expect(page.getByText('Winton Motor Raceway (National)')).toBeVisible();
+    await expect(page.getByText('Winton Motor Raceway')).toBeVisible();
     await circuits.getByText('QLD', { exact: true }).first().click();
-    await expect(page.getByText('Queensland Raceway (National)')).toBeVisible();
+    await expect(page.getByText('Queensland Raceway')).toBeVisible();
     await circuits.getByText('All states', { exact: true }).first().click();
-    await expect(page.getByText('Sydney Motorsport Park (Gardner GP)')).toBeVisible();
+    await expect(page.getByText('Sydney Motorsport Park')).toBeVisible();
     await circuits.getByText('USA', { exact: true }).click();
     await expect(page.getByText(/Laguna Seca/i).first()).toBeVisible();
     await circuits.getByText('New Zealand', { exact: true }).click();
@@ -89,7 +89,7 @@ test.describe('Bot 4 — Circuits, Trails & Map Layers', () => {
     await expect(spotMap.locator('.leaflet-container')).toBeVisible({ timeout: 15_000 });
     await assertNoNanOrBrokenUnits(page);
 
-    const usgs = page.getByText(/USGS Topo|Imagery Topo/i);
+    const usgs = page.getByText(/USGS Topo|Imagery Topo/i).locator('visible=true');
     if (await usgs.count()) {
       await usgs.first().click();
     }

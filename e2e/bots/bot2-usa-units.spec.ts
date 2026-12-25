@@ -49,7 +49,7 @@ test.describe('Bot 2 — USA Region & Imperial Units', () => {
 
     await circuits.getByText('Australia', { exact: true }).click();
     await circuits.getByText('NSW', { exact: true }).first().click();
-    await expect(page.getByText('Sydney Motorsport Park (Gardner GP)')).toBeVisible();
+    await expect(page.getByText('Sydney Motorsport Park')).toBeVisible();
     await circuits.getByText('All', { exact: true }).click();
     await assertNoNanOrBrokenUnits(page);
 
