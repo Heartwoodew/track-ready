@@ -1,0 +1,8 @@
+{
+  "name": "track-ready-web",
+  "private": true,
+  "description": "Published Track Ready web build with security regression tests",
+  "scripts": {
+    "test": "node --test tests/security/*.test.js"
+  }
+}
