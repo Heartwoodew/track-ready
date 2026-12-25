@@ -1,8 +1,21 @@
 {
   "name": "track-ready-web",
   "private": true,
-  "description": "Published Track Ready web build with security regression tests",
+  "description": "Published Track Ready web build with security regression tests and local Playwright E2E bots.",
   "scripts": {
-    "test": "node --test tests/security/*.test.js"
+    "test": "node --test tests/security/*.test.js",
+    "serve": "node e2e/serve.mjs",
+    "test:e2e": "playwright test",
+    "test:bots": "playwright test",
+    "test:bot1": "playwright test e2e/bots/bot1-au-rider.spec.ts",
+    "test:bot2": "playwright test e2e/bots/bot2-usa-units.spec.ts",
+    "test:bot3": "playwright test e2e/bots/bot3-mobile.spec.ts",
+    "test:bot4": "playwright test e2e/bots/bot4-circuits-trails.spec.ts",
+    "test:bot5": "playwright test e2e/bots/bot5-edge-cases.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "leaflet": "^1.9.4",
+    "playwright": "^1.66.1"
   }
 }

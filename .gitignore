@@ -1,0 +1,9 @@
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+jest-log*.txt
+*.log
+.DS_Store
+e2e/_smoke*.mjs
