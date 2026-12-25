@@ -1,11 +1,12 @@
 const PREFIX = '/track-ready';
-const CACHE = 'track-ready-offline-v3';
+const CACHE = 'track-ready-offline-v4';
 const PRECACHE = [
   PREFIX + '/',
   PREFIX + '/index.html',
   PREFIX + '/404.html',
   PREFIX + '/manifest.webmanifest',
   PREFIX + '/build.json',
+  PREFIX + '/security.js',
 ];
 
 self.addEventListener('install', (event) => {
