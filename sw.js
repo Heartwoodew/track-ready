@@ -1,5 +1,5 @@
 ﻿/* Track Ready Offline PWA Service Worker */
-const SHELL_CACHE = 'track-ready-shell-20261226-204154';
+const SHELL_CACHE = 'track-ready-shell-20261227-081456';
 const TILE_CACHE = 'track-ready-offline-tiles-v1';
 
 const PRECACHE_URLS = [
@@ -15,7 +15,7 @@ const PRECACHE_URLS = [
   './_expo/static/js/web/content-fe111d50f683cee56ff2c2ae20d27af6.js',
   './_expo/static/js/web/corner-weights-ce4f589542168161f034b6d11378526e.js',
   './_expo/static/js/web/edit-d1d458cd41e88a7e09eac437da72ebcc.js',
-  './_expo/static/js/web/entry-dc486c70cc7bc2edf9e32a6ec84dacf7.js',
+  './_expo/static/js/web/entry-ff8ea2c81c18970a91a8c4e68cf299c8.js',
   './_expo/static/js/web/feed-b5f087cea7dfc22107710b0a645e1854.js',
   './_expo/static/js/web/feel-wizard-4cbc0df83d44767a508ac3b383c4045b.js',
   './_expo/static/js/web/firebaseBackend-b34db09417cd1a4a6bc8dccbf943cec0.js',
@@ -35,19 +35,19 @@ const PRECACHE_URLS = [
   './_expo/static/js/web/index-f1d78232a7faf79d603fec1add82395a.js',
   './_expo/static/js/web/index-f2124e3977de4c485e196e0d7f9205a3.js',
   './_expo/static/js/web/kitLoader-407003d18a6b60680112ebcb1d0e9c1f.js',
-  './_expo/static/js/web/lap-timer-2048a4337bdcf31c7fbe3bcfabac755e.js',
+  './_expo/static/js/web/lap-timer-c8d9ca105cfc9d76a18cc127f52ddf26.js',
   './_expo/static/js/web/learn-e4af2b2e0e4c27746fdc5036fb9e816f.js',
   './_expo/static/js/web/limit-strap-e2a3a1e123a96206604cf4550102273d.js',
   './_expo/static/js/web/login-f4cb9ebcef00abea6d2684cb748fc62d.js',
-  './_expo/static/js/web/map-49785bae75b72193d02a59949cf3d83c.js',
+  './_expo/static/js/web/map-fa952e1b109c647c2add5bca6f00af6a.js',
   './_expo/static/js/web/maplibre-gl-ab80635d6346f6c169bdb42675c4bab3.js',
   './_expo/static/js/web/mod-log-0a6fdf674460b0a91a0fb5ab037bdb68.js',
   './_expo/static/js/web/new-9507a0838ed7bf2f7becf6cbca03932a.js',
   './_expo/static/js/web/new-d3187294883e4517ca8b67a8c13df39a.js',
   './_expo/static/js/web/offline-3006458e310f2a7f12209dd9c1b42397.js',
   './_expo/static/js/web/onboarding-546d42252472d984b540fda581e33550.js',
-  './_expo/static/js/web/park-map-e5c7c200b74e9a69980f6a4a43206731.js',
-  './_expo/static/js/web/prerun-8b28d0955cd18bfe059651fa024cb089.js',
+  './_expo/static/js/web/park-map-80685c95933f774e0c2745713606ff31.js',
+  './_expo/static/js/web/prerun-61db05884b8db5f4d98e31e221519b5d.js',
   './_expo/static/js/web/Print-fb46d28a0d99e466972b2844c75b9337.js',
   './_expo/static/js/web/profile-1d7fe89a71eef4ee304e5f0fe44f8bf4.js',
   './_expo/static/js/web/ride-test-10edb706513cd6ee4bc9518ed1a2b348.js',
@@ -56,7 +56,7 @@ const PRECACHE_URLS = [
   './_expo/static/js/web/settings-40dbac892729213d072c88e952cba6dd.js',
   './_expo/static/js/web/sign-in-2fc171f865e7ead4d57954b761947fc8.js',
   './_expo/static/js/web/solo-sag-2fe493c3e4b98cd763b388e1ac4e45b2.js',
-  './_expo/static/js/web/spring-stack-322d0d877e5e953b39a6c93fc412a138.js',
+  './_expo/static/js/web/spring-stack-fd38d07cd2eea47dd50b4f40f324f92c.js',
   './_expo/static/js/web/steering-c0fbbe38218e1bfc4145a5a47fb88c97.js',
   './_expo/static/js/web/sway-bars-c1a49b7ebe7653e65147c9427d54c339.js',
   './_expo/static/js/web/sxs-adjust-7d6953dd8998168388d2207dfe87b8a5.js',
@@ -83,7 +83,7 @@ const PRECACHE_URLS = [
   './_expo/static/js/web/_layout-7eac40ef11742a4393873bcacd44adf7.js',
   './_expo/static/js/web/_layout-cb02077a910039f37d64601b71e81124.js',
   './_expo/static/js/web/_layout-d008cf429780bd94ebadbbe2937ffaec.js',
-  './_expo/static/js/web/__common-cfe7cbc1dd26bda35423b6901114ec45.js',
+  './_expo/static/js/web/__common-202dc19911ed41e52644d0c59deef36a.js',
   './_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js',
 ];
 
