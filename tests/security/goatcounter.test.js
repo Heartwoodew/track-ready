@@ -84,7 +84,7 @@ describe('GoatCounter analytics wiring', () => {
         listeners[type].push(fn);
       },
     };
-    const document = { title: 'Track Ready' };
+    const document = { title: 'Track Ready', readyState: 'complete' };
     const sandbox = {
       window,
       document,

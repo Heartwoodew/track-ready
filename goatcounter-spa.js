@@ -4,7 +4,7 @@
  * Expo Router changes routes with the History API, so count.js would only
  * record the first document load. This script:
  * - sets no_onload so the automatic first hit does not race a later count()
- * - records the current path once count.js is ready
+ * - waits for window load so the first count is the settled route
  * - records later path changes once each
  */
 (function () {
@@ -15,6 +15,7 @@
 
   var lastPath = currentPath();
   var lastCounted = null;
+  var started = false;
 
   function currentPath() {
     return location.pathname + location.search || '/';
@@ -38,7 +39,7 @@
     if (path === lastPath) return;
     var referrer = location.origin + lastPath;
     lastPath = path;
-    countPath(path, referrer);
+    if (started) countPath(path, referrer);
   }
 
   function wrapHistory(method) {
@@ -51,19 +52,26 @@
     };
   }
 
+  function startCounting() {
+    if (started) return;
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries += 1;
+      if (ready()) {
+        clearInterval(timer);
+        started = true;
+        lastPath = currentPath();
+        countPath(lastPath);
+        return;
+      }
+      if (tries >= 50) clearInterval(timer);
+    }, 100);
+  }
+
   wrapHistory('pushState');
   wrapHistory('replaceState');
   window.addEventListener('popstate', onRouteChange);
 
-  var tries = 0;
-  var timer = setInterval(function () {
-    tries += 1;
-    if (ready()) {
-      clearInterval(timer);
-      lastPath = currentPath();
-      countPath(lastPath);
-      return;
-    }
-    if (tries >= 50) clearInterval(timer);
-  }, 100);
+  if (document.readyState === 'complete') startCounting();
+  else window.addEventListener('load', startCounting);
 })();
