@@ -33,8 +33,11 @@ describe('web entry security headers', () => {
 describe('published bundle and service worker invariants', () => {
   it('escapes OsmMap srcDoc JSON and popup labels', () => {
     const dir = path.join(root, '_expo/static/js/web');
-    const bundleName = fs.readdirSync(dir).find((name) => name.startsWith('__common-') && name.endsWith('.js'));
-    assert.ok(bundleName, 'common web bundle missing');
+    const bundleName = fs.readdirSync(dir).find((name) => {
+      if (!name.endsWith('.js')) return false;
+      return fs.readFileSync(path.join(dir, name), 'utf8').includes('OsmMap');
+    });
+    assert.ok(bundleName, 'OsmMap web bundle missing');
     const bundle = read(path.join('_expo/static/js/web', bundleName));
     assert.match(bundle, /JSON\.stringify\(e\)\.replace\(\/</);
     assert.match(bundle, /bindPopup\(\(pin\.label\|\|''\)\.replace/);
@@ -45,8 +48,9 @@ describe('published bundle and service worker invariants', () => {
   it('keeps the service worker same-origin and precaches security.js', () => {
     const sw = read('sw.js');
     assert.match(sw, /url\.origin !== self\.location\.origin/);
-    assert.match(sw, /PREFIX \+ '\/security\.js'/);
-    assert.match(sw, /track-ready-offline-v4/);
+    assert.match(sw, /\.\/security\.js/);
+    assert.match(sw, /track-ready-shell-/);
+    assert.match(sw, /\.\/goatcounter-spa\.js/);
   });
 
   it('does not commit private keys, Android keystores, or signing passwords', () => {

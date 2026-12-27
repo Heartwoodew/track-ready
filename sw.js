@@ -1,5 +1,5 @@
 ﻿/* Track Ready Offline PWA Service Worker */
-const SHELL_CACHE = 'track-ready-shell-20261227-212253';
+const SHELL_CACHE = 'track-ready-shell-20261227-goatcounter';
 const TILE_CACHE = 'track-ready-offline-tiles-v1';
 const MEDIA_CACHE = 'track-ready-media-v1';
 
@@ -7,6 +7,7 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './security.js',
+  './goatcounter-spa.js',
     './_expo/static/js/web/entry-f6067d326ddcd5b68e6334b3fb45f44d.js',
   './_expo/static/js/web/firebaseBackend-c4754567fba546470f3968dd09f06035.js',
   './_expo/static/js/web/index-ad9428ea7726f41098a7857eb5584b62.js',
