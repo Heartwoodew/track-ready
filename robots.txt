@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://heartwoodew.github.io/track-ready/sitemap.xml

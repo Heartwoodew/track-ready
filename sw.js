@@ -1,18 +1,19 @@
 ﻿/* Track Ready Offline PWA Service Worker */
-const SHELL_CACHE = 'track-ready-shell-20261227-204910';
+const SHELL_CACHE = 'track-ready-shell-20261227-212253';
 const TILE_CACHE = 'track-ready-offline-tiles-v1';
+const MEDIA_CACHE = 'track-ready-media-v1';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './security.js',
-    './_expo/static/js/web/entry-1432189e93874196a01a28083044962d.js',
-  './_expo/static/js/web/firebaseBackend-b648c965ca995163198aefba06c6f219.js',
-  './_expo/static/js/web/index-2ca3787e2cb9a22745317519938fc440.js',
-  './_expo/static/js/web/index-afa71df63ac456ed9c56d741b774fd6d.js',
-  './_expo/static/js/web/kitLoader-481fc17e302f83169a95b32e5a345916.js',
-  './_expo/static/js/web/maplibre-gl-4ec0f5e0795cbf0728db6337baf413f3.js',
-  './_expo/static/js/web/Print-ede9f91972f85665d24cb558f20260a0.js',
+    './_expo/static/js/web/entry-f6067d326ddcd5b68e6334b3fb45f44d.js',
+  './_expo/static/js/web/firebaseBackend-c4754567fba546470f3968dd09f06035.js',
+  './_expo/static/js/web/index-ad9428ea7726f41098a7857eb5584b62.js',
+  './_expo/static/js/web/index-be34d0d06fb013b9a23870848475f07b.js',
+  './_expo/static/js/web/kitLoader-469b316173e690960e403619137cb451.js',
+  './_expo/static/js/web/maplibre-gl-df8499bd6f52cf6fa4c1c0a86ddcc392.js',
+  './_expo/static/js/web/Print-03291a9851364e59cb1f4c57c4cf8783.js',
 ];
 
 const TILE_HOST_PATTERNS = [
@@ -119,6 +120,47 @@ self.addEventListener('fetch', (event) => {
 
   // Only cache same-origin app shell & static assets
   if (url.origin !== self.location.origin) return;
+
+  // 1b. Lesson videos (.mp4 / .webm): cache full video on first play and serve Range slices offline
+  if (/\.(mp4|webm|m4v)$/i.test(url.pathname)) {
+    const cacheKey = new Request(url.origin + url.pathname);
+    const rangeHeader = req.headers.get('range');
+    event.respondWith(
+      caches.open(MEDIA_CACHE).then(async (cache) => {
+        const serveFromFull = async (fullRes) => {
+          if (!rangeHeader) return fullRes;
+          const buf = await fullRes.arrayBuffer();
+          const m = /bytes=(\d*)-(\d*)/.exec(rangeHeader);
+          const start = m && m[1] ? Number(m[1]) : 0;
+          const end = m && m[2] ? Math.min(Number(m[2]), buf.byteLength - 1) : buf.byteLength - 1;
+          const slice = buf.slice(start, end + 1);
+          return new Response(slice, {
+            status: 206,
+            statusText: 'Partial Content',
+            headers: {
+              'Content-Type': fullRes.headers.get('Content-Type') || 'video/mp4',
+              'Content-Range': 'bytes ' + start + '-' + end + '/' + buf.byteLength,
+              'Accept-Ranges': 'bytes',
+              'Content-Length': String(slice.byteLength),
+            },
+          });
+        };
+        const cached = await cache.match(cacheKey);
+        if (cached) return serveFromFull(cached);
+        try {
+          const fullNet = await fetch(cacheKey);
+          if (fullNet && fullNet.ok && fullNet.status === 200) {
+            await cache.put(cacheKey, fullNet.clone()).catch(() => undefined);
+            return serveFromFull(fullNet);
+          }
+          return fetch(req);
+        } catch {
+          return new Response('Offline media not cached', { status: 503 });
+        }
+      }),
+    );
+    return;
+  }
 
   // 2. Navigation requests: network-first with instant cached index.html fallback when offline
   if (req.mode === 'navigate') {

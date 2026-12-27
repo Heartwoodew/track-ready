@@ -114,10 +114,35 @@
     return stripDangerousKeys(parsed, 0);
   };
 
+  function isAuthPopupUrl(raw, base) {
+    if (raw == null) return true;
+    var value = String(raw).trim();
+    if (!value || value.toLowerCase() === 'about:blank') return true;
+    try {
+      var parsed = new URL(value, base || window.location.href);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+      var host = parsed.hostname.toLowerCase();
+      if (
+        host === 'accounts.google.com' ||
+        host.slice(-16) === '.firebaseapp.com' ||
+        host.slice(-8) === '.web.app' ||
+        parsed.pathname.indexOf('/__/auth/') === 0
+      ) {
+        return true;
+      }
+      return false;
+    } catch (err) {
+      return false;
+    }
+  }
+
   if (typeof window.open === 'function') {
     var originalOpen = window.open;
     window.open = function (url, target, features) {
-      if (url != null && String(url).trim() !== '' && !isSafeExternalUrl(url, window.location.href)) {
+      if (isAuthPopupUrl(url, window.location.href)) {
+        return originalOpen.call(window, url, target, features);
+      }
+      if (!isSafeExternalUrl(url, window.location.href)) {
         return null;
       }
       var safeFeatures = features;
