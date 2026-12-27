@@ -1,5 +1,5 @@
 ﻿/* Track Ready Offline PWA Service Worker */
-const SHELL_CACHE = 'track-ready-shell-20261227-155322';
+const SHELL_CACHE = 'track-ready-shell-20261227-165544';
 const TILE_CACHE = 'track-ready-offline-tiles-v1';
 
 const PRECACHE_URLS = [
@@ -15,10 +15,10 @@ const PRECACHE_URLS = [
   './_expo/static/js/web/content-43e7287f9238bd076df20be87906f8e3.js',
   './_expo/static/js/web/corner-weights-00ae4449923bc4d5209a687deb9bffc6.js',
   './_expo/static/js/web/edit-ad58ce45a1563ce081ce6cce67ad70ee.js',
-  './_expo/static/js/web/entry-92ef06af0dd9874bd7a3a1b062115db0.js',
+  './_expo/static/js/web/entry-7ea8c67ce267ae1b80e1dc7f973519fc.js',
   './_expo/static/js/web/feed-fb66f2c0988d06f2900d3de0a2b0c745.js',
   './_expo/static/js/web/feel-wizard-7ddc52e9238d370e869df95442f1f722.js',
-  './_expo/static/js/web/firebaseBackend-9ea7784801b02cd15c38f99993630b27.js',
+  './_expo/static/js/web/firebaseBackend-74d85bca09f2f75b8004a0f1df43a364.js',
   './_expo/static/js/web/four-link-d35e468d2dd76f2f89056427e8205ccd.js',
   './_expo/static/js/web/gallery-d017e7addfa9e7884a64a36dd033ec3b.js',
   './_expo/static/js/web/garage-e4435a55a6129fcf4771c8a0ece51bc2.js',
@@ -34,13 +34,13 @@ const PRECACHE_URLS = [
   './_expo/static/js/web/index-cd554b39e36739a215c253763d9cad8b.js',
   './_expo/static/js/web/index-dc8da5a9aca573bb3abc073588507b2c.js',
   './_expo/static/js/web/index-e82045ff05f7429eff68bad37ee7c814.js',
-  './_expo/static/js/web/kitLoader-db02c21a71d3257704e8c1ed1de7b9ec.js',
+  './_expo/static/js/web/kitLoader-d5793809644aaa11b79a9d824c0d5c69.js',
   './_expo/static/js/web/lap-timer-b6591fe8d2b6ab5974666aca69d388c2.js',
   './_expo/static/js/web/learn-7d9b5d060514ec3d4b07ece52f0db4c4.js',
   './_expo/static/js/web/limit-strap-08f52063d96dc83c69dc90c6aa39469e.js',
   './_expo/static/js/web/login-8b510b5f48d330fc27f55d837e92f8cc.js',
   './_expo/static/js/web/map-df37cb0c5f4863a28a5c1606971a7ee7.js',
-  './_expo/static/js/web/maplibre-gl-8080759d0392767534e8f510fc4b3937.js',
+  './_expo/static/js/web/maplibre-gl-512ce327f1e82eb0efec39cd9c606629.js',
   './_expo/static/js/web/mod-log-89e299d098c0447de4cdcce6486ed851.js',
   './_expo/static/js/web/new-6bf01eda0a3fc8c09d32ce21020d65f5.js',
   './_expo/static/js/web/new-f35c5434281112274da3db21e4c42e90.js',
@@ -53,7 +53,7 @@ const PRECACHE_URLS = [
   './_expo/static/js/web/ride-test-40cafcf42dec096953479d3512b95487.js',
   './_expo/static/js/web/route-58f0ba06bab5f5fded0a4d1ac660b711.js',
   './_expo/static/js/web/service-f6833a02c7846ef3e84d80350ae63f3b.js',
-  './_expo/static/js/web/settings-5d24ceed14fd2fd96d5f47ecefc1c2e6.js',
+  './_expo/static/js/web/settings-b79d1f8519a8721254d5af49d7f4dd76.js',
   './_expo/static/js/web/sign-in-3f8942b4d9f0a55032c18e719d86cab0.js',
   './_expo/static/js/web/solo-sag-a13503b88844b94c02e1c79f7233756f.js',
   './_expo/static/js/web/spring-stack-183048541bdd48382461b1199f04d2a7.js',
@@ -64,7 +64,7 @@ const PRECACHE_URLS = [
   './_expo/static/js/web/travel-import-d525bb492a301f1eb2affd800a9878e4.js',
   './_expo/static/js/web/tuning-log-c619b8929407ae6a6ff10384d39b3084.js',
   './_expo/static/js/web/tyre-temps-684e0f04da7c7066c9a65c63cea794ee.js',
-  './_expo/static/js/web/upgrade-5590f388f26a35f73f94331720fe6915.js',
+  './_expo/static/js/web/upgrade-3461897043c6c71a6a6ba427371c5007.js',
   './_expo/static/js/web/waypoints-11c6e9d2d5eacbae18435a37e6306741.js',
   './_expo/static/js/web/wheel-speed-b1e7b7cd3b27afd6c489722fdb2f4a36.js',
   './_expo/static/js/web/wizard-1413ccc81e2bcdf989f0a90f880fcf22.js',
@@ -83,7 +83,7 @@ const PRECACHE_URLS = [
   './_expo/static/js/web/_layout-7eac40ef11742a4393873bcacd44adf7.js',
   './_expo/static/js/web/_layout-860b7dd68ff387a79d779abd01276a33.js',
   './_expo/static/js/web/_layout-d008cf429780bd94ebadbbe2937ffaec.js',
-  './_expo/static/js/web/__common-6e7bc1b159f724d7c89a81bb8532b30e.js',
+  './_expo/static/js/web/__common-573e3ff0dbd766a8b681c58040b1455b.js',
   './_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js',
 ];
 
