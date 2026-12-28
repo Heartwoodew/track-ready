@@ -1,5 +1,5 @@
 ﻿/* Track Ready Offline PWA Service Worker */
-const SHELL_CACHE = 'track-ready-shell-20261227-goatcounter';
+const SHELL_CACHE = 'track-ready-shell-20261228-133353';
 const TILE_CACHE = 'track-ready-offline-tiles-v1';
 const MEDIA_CACHE = 'track-ready-media-v1';
 
@@ -8,13 +8,15 @@ const PRECACHE_URLS = [
   './index.html',
   './security.js',
   './goatcounter-spa.js',
-    './_expo/static/js/web/entry-f6067d326ddcd5b68e6334b3fb45f44d.js',
-  './_expo/static/js/web/firebaseBackend-c4754567fba546470f3968dd09f06035.js',
-  './_expo/static/js/web/index-ad9428ea7726f41098a7857eb5584b62.js',
-  './_expo/static/js/web/index-be34d0d06fb013b9a23870848475f07b.js',
-  './_expo/static/js/web/kitLoader-469b316173e690960e403619137cb451.js',
-  './_expo/static/js/web/maplibre-gl-df8499bd6f52cf6fa4c1c0a86ddcc392.js',
-  './_expo/static/js/web/Print-03291a9851364e59cb1f4c57c4cf8783.js',
+    './_expo/static/js/web/entry-a19267d444646f2db3934fc3b7a3e6d6.js',
+  './_expo/static/js/web/firebaseBackend-0de46a15a061baf3b5eb581bf4a5da38.js',
+  './_expo/static/js/web/index-5272b8415d221deee327fe48a5bc572a.js',
+  './_expo/static/js/web/index-e9518675eb45c1ce050c4a6d5cd5402c.js',
+  './_expo/static/js/web/kitLoader-4c82ad06c005f70a66a14574085a0124.js',
+  './_expo/static/js/web/maplibre-gl-6dee7ba9da989d4a9f2ba521269c3d1b.js',
+  './_expo/static/js/web/Print-46e41427b286d6c4a8f0f7de5ebd7692.js',
+  './_expo/static/js/web/__common-c900771cba3ff19ba78ba1c2938b885d.js',
+  './_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js',
 ];
 
 const TILE_HOST_PATTERNS = [
