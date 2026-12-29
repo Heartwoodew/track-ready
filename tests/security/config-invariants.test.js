@@ -40,7 +40,15 @@ describe('published bundle and service worker invariants', () => {
     assert.ok(bundleName, 'OsmMap web bundle missing');
     const bundle = read(path.join('_expo/static/js/web', bundleName));
     assert.match(bundle, /JSON\.stringify\(e\)\.replace\(\/</);
-    assert.match(bundle, /bindPopup\(\(pin\.label\|\|''\)\.replace/);
+    const frame = path.join(root, 'osm-map-frame.js');
+    if (fs.existsSync(frame)) {
+      // v1.2.3+: the Leaflet iframe logic is an external script (CSP without 'unsafe-inline').
+      const frameJs = fs.readFileSync(frame, 'utf8');
+      assert.match(frameJs, /bindPopup\(\(pin\.label\|\|''\)\.replace/);
+      if (!/osm-map-frame\.js/.test(bundle)) assert.match(bundle, /bindPopup\(\(pin\.label\|\|''\)\.replace/);
+    } else {
+      assert.match(bundle, /bindPopup\(\(pin\.label\|\|''\)\.replace/);
+    }
     assert.match(bundle, /sandbox:"allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"/);
     assert.doesNotMatch(bundle, /bindPopup\(pin\.label \|\| ''\)/);
   });

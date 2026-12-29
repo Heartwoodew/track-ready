@@ -1,5 +1,5 @@
 ﻿/* Track Ready Offline PWA Service Worker */
-const SHELL_CACHE = 'track-ready-shell-20261228-133353';
+const SHELL_CACHE = 'track-ready-shell-20261229-111945';
 const TILE_CACHE = 'track-ready-offline-tiles-v1';
 const MEDIA_CACHE = 'track-ready-media-v1';
 
@@ -8,15 +8,25 @@ const PRECACHE_URLS = [
   './index.html',
   './security.js',
   './goatcounter-spa.js',
-    './_expo/static/js/web/entry-a19267d444646f2db3934fc3b7a3e6d6.js',
-  './_expo/static/js/web/firebaseBackend-0de46a15a061baf3b5eb581bf4a5da38.js',
-  './_expo/static/js/web/index-5272b8415d221deee327fe48a5bc572a.js',
-  './_expo/static/js/web/index-e9518675eb45c1ce050c4a6d5cd5402c.js',
-  './_expo/static/js/web/kitLoader-4c82ad06c005f70a66a14574085a0124.js',
-  './_expo/static/js/web/maplibre-gl-6dee7ba9da989d4a9f2ba521269c3d1b.js',
-  './_expo/static/js/web/Print-46e41427b286d6c4a8f0f7de5ebd7692.js',
-  './_expo/static/js/web/__common-c900771cba3ff19ba78ba1c2938b885d.js',
+    './_expo/static/js/web/AustralianCircuitsCard-c293a3c988e8407a0df9db4340afef63.js',
+  './_expo/static/js/web/designPackageView-762e16e0f467a9b77dfa6f90a223f892.js',
+  './_expo/static/js/web/entry-4d356be57160ae8f565a3004472a08f0.js',
+  './_expo/static/js/web/firebaseBackend-d399d0b8a100210afd9f38fed3dd5b80.js',
+  './_expo/static/js/web/GoogleStyleMapScreen-f100e7adeb27a46230e91689e5269da5.js',
+  './_expo/static/js/web/index-40d97748cccd11b1bfa395ef15f7066d.js',
+  './_expo/static/js/web/index-69e016950224d979d202aee50e1eab06.js',
+  './_expo/static/js/web/kitLoader-7d27230866f81da069a706d04c7d2f09.js',
+  './_expo/static/js/web/LapTimerScreen-9cbd40fd198bf0f451e4d44c59131f84.js',
+  './_expo/static/js/web/maplibre-gl-7955f5fef14cd7575048fb58ab5f27e5.js',
+  './_expo/static/js/web/Print-e4b1c99460bee98c0154890b715cf0cd.js',
+  './_expo/static/js/web/Viewport3D-b42de148ed75cb54cc6d2d5d8784b30b.js',
   './_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js',
+  './_expo/static/js/web/__shared-152de841d2cbd633-26b6a54c2cdeaf7ccdd282e1fa0634ae.js',
+  './_expo/static/js/web/__shared-3f0bac93365f0755-7f2ca23f64b3a588366941d19f79fd2a.js',
+  './_expo/static/js/web/__shared-45896df482d3857c-6d693ae73242fc82d61f21cd7c968b0e.js',
+  './_expo/static/js/web/__shared-8eab4dc8f2ef24ed-75393835550b98397367a748697908c8.js',
+  './_expo/static/js/web/__shared-a0aa448206bbfb17-5d1b5d83e720842a67522f43f34501d8.js',
+  './_expo/static/js/web/__shared-b530516fac292c93-3d1133916bb78a9266f4b6868c0333b3.js',
 ];
 
 const TILE_HOST_PATTERNS = [
