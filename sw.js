@@ -1,5 +1,5 @@
 ﻿/* Track Ready Offline PWA Service Worker */
-const SHELL_CACHE = 'track-ready-shell-20261229-183616';
+const SHELL_CACHE = 'track-ready-shell-20261230-205803';
 const TILE_CACHE = 'track-ready-offline-tiles-v1';
 const MEDIA_CACHE = 'track-ready-media-v1';
 
@@ -8,27 +8,27 @@ const PRECACHE_URLS = [
   './index.html',
   './security.js',
   './goatcounter-spa.js',
-    './_expo/static/js/web/AustralianCircuitsCard-a5f113bc16bbb4c35cf2185c28bcd2dc.js',
-  './_expo/static/js/web/designPackageView-dac5795d0f98bf85bca895b45483a846.js',
-  './_expo/static/js/web/entry-2035b77159229ff773e45c64f228563e.js',
-  './_expo/static/js/web/firebaseBackend-7874b2ad360611eccc34c5820b829ad3.js',
-  './_expo/static/js/web/GoogleStyleMapScreen-59d06d8438b57b49b6a6fd7427684244.js',
-  './_expo/static/js/web/index-27b3114b0a11c8341e416bd0f0e6d1b4.js',
-  './_expo/static/js/web/index-63e3753b453337ff92476e84b0bf2969.js',
-  './_expo/static/js/web/kitLoader-6a299510434262d01a0cc2e3b09c65fe.js',
-  './_expo/static/js/web/LapTimerScreen-6d6865f338961983096b2c92c730809e.js',
-  './_expo/static/js/web/maplibre-gl-fd4922c6b8506b0784824865d72f5cfc.js',
-  './_expo/static/js/web/Print-d7086c5547811c73b3a92731702d15cb.js',
-  './_expo/static/js/web/SpeedwayTracksCard-be4f262b2164003dde27ca9bcd25d92a.js',
-  './_expo/static/js/web/Viewport3D-e1bc49c1a3aeca864ce133d318c4301b.js',
+    './_expo/static/js/web/AustralianCircuitsCard-49cbc40a661a0fcdb0d551ca0d5f42b9.js',
+  './_expo/static/js/web/designPackageView-4161fbbe002cf3e350346171cf132814.js',
+  './_expo/static/js/web/entry-05af50a96ac248ab1b83a05a421319e8.js',
+  './_expo/static/js/web/firebaseBackend-11a11157f345d16dd3877665774060c4.js',
+  './_expo/static/js/web/GoogleStyleMapScreen-367861b19b8428b3ec8940d40dcdf904.js',
+  './_expo/static/js/web/index-4af68ca3db49a5e34a98973a917e0e7f.js',
+  './_expo/static/js/web/index-e1b3668bd54cf8935f4469c01e3085bf.js',
+  './_expo/static/js/web/kitLoader-9ba0cfaf9fbf131dadd47af0983a0f2e.js',
+  './_expo/static/js/web/LapTimerScreen-3c201ce3ee78ccc1836a15840ba0e652.js',
+  './_expo/static/js/web/maplibre-gl-4481301ad579d4aefc293bac1f305b41.js',
+  './_expo/static/js/web/Print-3a359e1de032f8ef6625596ea1d63283.js',
+  './_expo/static/js/web/SpeedwayTracksCard-f1506cd2bc629ba62f17deaeddde0313.js',
+  './_expo/static/js/web/Viewport3D-8ed74abbfcbce3e243ec98a2108eb5e0.js',
   './_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js',
-  './_expo/static/js/web/__shared-152de841d2cbd633-db9d0167d104a1eadf99b70011c437aa.js',
-  './_expo/static/js/web/__shared-1f91b9f958899cf3-e888c12c60ffb29bb0fa97a617c29bd0.js',
-  './_expo/static/js/web/__shared-3f0bac93365f0755-cb2e31281d81901e5aae4c1a3b845011.js',
-  './_expo/static/js/web/__shared-45896df482d3857c-05b290cd52cebdb99471ecb18fe0e5d9.js',
-  './_expo/static/js/web/__shared-8eab4dc8f2ef24ed-1beb8afac46478429bc9d3ef06860625.js',
-  './_expo/static/js/web/__shared-a0aa448206bbfb17-d20252156f633e077120612c24e4a257.js',
-  './_expo/static/js/web/__shared-b530516fac292c93-bd55e6406430774653a7f9dc1efd6d9a.js',
+  './_expo/static/js/web/__shared-152de841d2cbd633-2865fd8c3e88df545246fccb003440ab.js',
+  './_expo/static/js/web/__shared-1f91b9f958899cf3-a58669999c780c8014d057f8c4444799.js',
+  './_expo/static/js/web/__shared-3f0bac93365f0755-ae679dea7909fa7af5bb9bbc967dbbb5.js',
+  './_expo/static/js/web/__shared-45896df482d3857c-48d2072b991186971fe3e76b0e351da7.js',
+  './_expo/static/js/web/__shared-8eab4dc8f2ef24ed-35477dcdf8c176b7d545a7c97948be9e.js',
+  './_expo/static/js/web/__shared-a0aa448206bbfb17-f2fb72381cff2113689cf41dd4f612a0.js',
+  './_expo/static/js/web/__shared-b530516fac292c93-276f5e571c20b469546e2152283b9b2e.js',
 ];
 
 const TILE_HOST_PATTERNS = [
